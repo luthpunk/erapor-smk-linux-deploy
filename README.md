@@ -37,17 +37,22 @@ Periksa isi script sebelum menjalankannya.
 git clone https://github.com/luthpunk/erapor-smk-linux-deploy.git
 cd erapor-smk-linux-deploy
 
-sudo DOMAIN=erapor.example.org \
-  INSTALLER_URL='https://smk.kemendikdasmen.go.id/storage/Instaler%20e-Rapor%20SMK%20Versi%202025.1.exe' \
-  INSTALLER_SHA256='5cb4e37bbf15c3d72468109188b186418c20a4feeea18faa9099f1721712fb15' \
-  ./install.sh
+sudo DOMAIN=erapor.example.org ./install.sh
 ```
+
+URL installer resmi e-Rapor SMK 2025.1 dan checksum SHA-256 sudah menjadi nilai
+default. Pengguna tidak perlu mengubah script. Variabel `INSTALLER_URL` dan
+`INSTALLER_SHA256` tetap dapat diisi melalui environment untuk menggunakan
+rilis resmi yang berbeda.
 
 Jika belum memiliki domain, hapus variabel `DOMAIN`. Nginx akan melayani
 aplikasi melalui alamat IP server menggunakan HTTP. HTTPS dapat diaktifkan
 kemudian:
 
 ```bash
+sudo ./install.sh
+
+# Aktifkan HTTPS setelah domain tersedia:
 sudo DOMAIN=erapor.example.org ./scripts/enable-https.sh
 ```
 

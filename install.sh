@@ -20,8 +20,8 @@ if [ "${ID:-}" != "ubuntu" ] || [ "${VERSION_ID:-}" != "22.04" ]; then
   exit 1
 fi
 
-: "${INSTALLER_URL:?Isi INSTALLER_URL dengan URL installer resmi e-Rapor}"
-: "${INSTALLER_SHA256:?Isi INSTALLER_SHA256 dengan checksum installer}"
+INSTALLER_URL="${INSTALLER_URL:-https://smk.kemendikdasmen.go.id/storage/Instaler%20e-Rapor%20SMK%20Versi%202025.1.exe}"
+INSTALLER_SHA256="${INSTALLER_SHA256:-5cb4e37bbf15c3d72468109188b186418c20a4feeea18faa9099f1721712fb15}"
 
 repo_dir="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 app_dir="${APP_DIR:-/var/www/erapor}"
