@@ -1,37 +1,37 @@
-# e-Rapor SMK Linux Deployment
+# Deployment e-Rapor SMK di Linux
 
-Unofficial deployment tooling for running the official e-Rapor SMK Windows
-package on Ubuntu Linux.
+Peralatan deployment tidak resmi untuk menjalankan paket resmi e-Rapor SMK
+versi Windows pada Ubuntu Linux.
 
-This repository does **not** contain or redistribute e-Rapor, its installer,
-its extracted source, school databases, backups, credentials, or government
-branding. The installer is downloaded from the official URL at deployment
-time.
+Repository ini **tidak** menyertakan atau mendistribusikan ulang aplikasi
+e-Rapor, installer, hasil ekstraksi kode, database sekolah, berkas backup,
+kredensial, atau identitas visual pemerintah. Installer diunduh dari URL resmi
+saat proses deployment.
 
-## Status
+## Status Pengujian
 
-Validated with:
+Telah diuji menggunakan:
 
 - Ubuntu 22.04 LTS amd64
 - e-Rapor SMK 2025.1
-- PHP 8.2 and ionCube Loader
+- PHP 8.2 dan ionCube Loader
 - PostgreSQL 14
-- Nginx and PHP-FPM
+- Nginx dan PHP-FPM
 
-The login page, built-in `.xsp` backup, and built-in restore flow were tested
-successfully on Linux. Dapodik integration was not tested.
+Halaman login, fitur backup bawaan `.xsp`, dan proses restore bawaan telah
+berhasil diuji di Linux. Integrasi Dapodik belum diuji.
 
-## Requirements
+## Persyaratan
 
-- A fresh Ubuntu 22.04 amd64 VPS
-- Root or passwordless `sudo`
-- At least 2 GB RAM and 20 GB free disk
-- A DNS hostname pointing to the VPS when HTTPS is enabled
-- Permission to download and use the official e-Rapor package
+- VPS baru dengan Ubuntu 22.04 amd64
+- Akses root atau `sudo` tanpa password
+- Minimal RAM 2 GB dan ruang disk kosong 20 GB
+- Hostname DNS yang mengarah ke VPS jika HTTPS akan digunakan
+- Izin untuk mengunduh dan menggunakan paket resmi e-Rapor
 
-## Install
+## Instalasi
 
-Review the script before running it.
+Periksa isi script sebelum menjalankannya.
 
 ```bash
 git clone https://github.com/luthpunk/erapor-smk-linux-deploy.git
@@ -43,43 +43,44 @@ sudo DOMAIN=erapor.example.org \
   ./install.sh
 ```
 
-Without a domain, omit `DOMAIN`. Nginx will listen on the server IP over HTTP.
-HTTPS can be enabled later:
+Jika belum memiliki domain, hapus variabel `DOMAIN`. Nginx akan melayani
+aplikasi melalui alamat IP server menggunakan HTTP. HTTPS dapat diaktifkan
+kemudian:
 
 ```bash
 sudo DOMAIN=erapor.example.org ./scripts/enable-https.sh
 ```
 
-Temporary administrator credentials are written to:
+Kredensial administrator sementara disimpan di:
 
 ```text
 /root/erapor-admin-credentials.txt
 ```
 
-Delete that file after changing the password in e-Rapor.
+Hapus berkas tersebut setelah mengganti password melalui aplikasi e-Rapor.
 
-## Backups
+## Backup
 
-The installer enables a daily PostgreSQL backup timer. Dumps are stored in
-`/var/backups/erapor` and retained for 14 days.
+Installer mengaktifkan timer backup PostgreSQL harian. Berkas dump disimpan di
+`/var/backups/erapor` selama 14 hari.
 
-The application's built-in `.xsp` backup remains available from the
-administrator menu. Keep copies outside the VPS.
+Fitur backup bawaan `.xsp` tetap tersedia melalui menu administrator. Simpan
+salinannya di luar VPS.
 
-## Security
+## Keamanan
 
-- PostgreSQL listens only on localhost.
-- Only SSH, HTTP, and HTTPS are allowed through UFW.
-- The Nginx document root is limited to the application's `public` directory.
-- Cookies are marked Secure and HttpOnly when HTTPS is enabled.
-- Installer payloads, databases, backups, and secrets are excluded by
+- PostgreSQL hanya mendengarkan koneksi dari localhost.
+- UFW hanya mengizinkan akses SSH, HTTP, dan HTTPS.
+- Document root Nginx dibatasi ke direktori `public` milik aplikasi.
+- Cookie ditandai sebagai Secure dan HttpOnly ketika HTTPS aktif.
+- Payload installer, database, backup, dan rahasia dikecualikan melalui
   `.gitignore`.
 
-Rotate VPS passwords and any DNS API tokens after provisioning. Do not commit
-school data or application payloads.
+Ganti password VPS dan token API DNS setelah provisioning. Jangan commit data
+sekolah atau payload aplikasi.
 
-## Disclaimer
+## Penafian
 
-This project is independent and is not affiliated with or endorsed by
-Kemendikdasmen or the e-Rapor developers. Users remain responsible for
-complying with the upstream application's terms and official guidance.
+Proyek ini bersifat independen serta tidak berafiliasi atau didukung oleh
+Kemendikdasmen maupun pengembang e-Rapor. Pengguna bertanggung jawab untuk
+mematuhi ketentuan aplikasi resmi dan panduan dari pihak pengembang.

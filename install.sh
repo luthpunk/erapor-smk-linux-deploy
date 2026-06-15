@@ -2,26 +2,26 @@
 set -eu
 
 if [ "$(id -u)" -ne 0 ]; then
-  echo "Run this script as root." >&2
+  echo "Jalankan script ini sebagai root." >&2
   exit 1
 fi
 
 case "$(dpkg --print-architecture)" in
   amd64) ;;
   *)
-    echo "Only Ubuntu amd64 is currently supported." >&2
+    echo "Saat ini hanya Ubuntu amd64 yang didukung." >&2
     exit 1
     ;;
 esac
 
 . /etc/os-release
 if [ "${ID:-}" != "ubuntu" ] || [ "${VERSION_ID:-}" != "22.04" ]; then
-  echo "This installer currently targets Ubuntu 22.04 LTS." >&2
+  echo "Installer ini ditujukan untuk Ubuntu 22.04 LTS." >&2
   exit 1
 fi
 
-: "${INSTALLER_URL:?Set INSTALLER_URL to the official e-Rapor installer URL}"
-: "${INSTALLER_SHA256:?Set INSTALLER_SHA256 to the expected installer checksum}"
+: "${INSTALLER_URL:?Isi INSTALLER_URL dengan URL installer resmi e-Rapor}"
+: "${INSTALLER_SHA256:?Isi INSTALLER_SHA256 dengan checksum installer}"
 
 repo_dir="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 app_dir="${APP_DIR:-/var/www/erapor}"
@@ -34,16 +34,16 @@ extract_dir="$work_dir/extracted"
 
 case "$app_dir" in
   /*) ;;
-  *) echo "APP_DIR must be an absolute path." >&2; exit 1 ;;
+  *) echo "APP_DIR harus berupa path absolut." >&2; exit 1 ;;
 esac
 case "$db_name" in
-  *[!A-Za-z0-9_]*|'') echo "DB_NAME contains invalid characters." >&2; exit 1 ;;
+  *[!A-Za-z0-9_]*|'') echo "DB_NAME mengandung karakter yang tidak valid." >&2; exit 1 ;;
 esac
 case "$db_port" in
-  *[!0-9]*|'') echo "DB_PORT must be numeric." >&2; exit 1 ;;
+  *[!0-9]*|'') echo "DB_PORT harus berupa angka." >&2; exit 1 ;;
 esac
 case "$domain" in
-  *[!A-Za-z0-9._-]*) echo "DOMAIN contains invalid characters." >&2; exit 1 ;;
+  *[!A-Za-z0-9._-]*) echo "DOMAIN mengandung karakter yang tidak valid." >&2; exit 1 ;;
 esac
 
 export DEBIAN_FRONTEND=noninteractive
@@ -198,7 +198,7 @@ if [ -n "${DOMAIN:-}" ] && [ "${ENABLE_HTTPS:-1}" = "1" ]; then
     "$repo_dir/scripts/enable-https.sh"
 fi
 
-echo "e-Rapor deployment completed."
-echo "Application directory: $app_dir"
+echo "Deployment e-Rapor selesai."
+echo "Direktori aplikasi: $app_dir"
 echo "PostgreSQL: 127.0.0.1:$db_port/$db_name"
-echo "Temporary administrator credentials: $credentials_file"
+echo "Kredensial administrator sementara: $credentials_file"

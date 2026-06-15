@@ -2,11 +2,11 @@
 set -eu
 
 if [ "$(id -u)" -ne 0 ]; then
-  echo "Run this script as root." >&2
+  echo "Jalankan script ini sebagai root." >&2
   exit 1
 fi
 
-: "${DOMAIN:?Set DOMAIN to a hostname that points to this server}"
+: "${DOMAIN:?Isi DOMAIN dengan hostname yang mengarah ke server ini}"
 
 email_args="--register-unsafely-without-email"
 if [ -n "${LETSENCRYPT_EMAIL:-}" ]; then
@@ -43,4 +43,4 @@ nginx -t
 systemctl reload nginx
 systemctl restart php8.2-fpm
 
-echo "HTTPS enabled at https://$DOMAIN"
+echo "HTTPS aktif di https://$DOMAIN"

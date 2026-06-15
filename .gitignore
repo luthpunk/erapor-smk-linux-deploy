@@ -1,4 +1,4 @@
-# Downloaded and extracted upstream application
+# Aplikasi resmi yang diunduh dan diekstrak
 *.exe
 *.xsp
 *.zip
@@ -11,7 +11,7 @@ app/
 wwwroot/
 vendor/
 
-# Data and backups
+# Data dan backup
 *.sql
 *.dump
 *.backup
@@ -19,7 +19,7 @@ backups/
 restore/
 bcfile/
 
-# Secrets and local configuration
+# Rahasia dan konfigurasi lokal
 .env
 .env.*
 !.env.example
@@ -29,7 +29,7 @@ bcfile/
 credentials*
 secrets/
 
-# Local tooling
+# Peralatan pengembangan lokal
 .idea/
 .vscode/
 *.log
