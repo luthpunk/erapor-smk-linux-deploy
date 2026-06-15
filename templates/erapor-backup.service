@@ -1,0 +1,6 @@
+[Unit]
+Description=Backup database e-Rapor SMK
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/backup-erapor

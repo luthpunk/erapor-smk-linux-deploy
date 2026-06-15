@@ -1,0 +1,36 @@
+# Downloaded and extracted upstream application
+*.exe
+*.xsp
+*.zip
+*.tar
+*.tar.gz
+*.tar.xz
+downloads/
+build/
+app/
+wwwroot/
+vendor/
+
+# Data and backups
+*.sql
+*.dump
+*.backup
+backups/
+restore/
+bcfile/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+credentials*
+secrets/
+
+# Local tooling
+.idea/
+.vscode/
+*.log
+*.tmp

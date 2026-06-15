@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+
+umask 077
+
+backup_dir="${BACKUP_DIR:-/var/backups/erapor}"
+db_name="${DB_NAME:-db_neweraporsmk}"
+db_port="${DB_PORT:-54975}"
+retention_days="${RETENTION_DAYS:-14}"
+stamp="$(date +%Y%m%d-%H%M%S)"
+
+mkdir -p "$backup_dir"
+sudo -u postgres pg_dump -p "$db_port" -Fc "$db_name" \
+  > "$backup_dir/$db_name-$stamp.dump"
+find "$backup_dir" -type f -name "$db_name-*.dump" \
+  -mtime "+$retention_days" -delete
