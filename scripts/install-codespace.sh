@@ -180,6 +180,10 @@ server {
     if (\$http_x_forwarded_proto = "https") {
         set \$fcgi_https "on";
     }
+    set \$fcgi_host \$http_host;
+    if (\$http_x_forwarded_host != "") {
+        set \$fcgi_host \$http_x_forwarded_host;
+    }
 
     location / {
         try_files \$uri \$uri/ /index.php?\$query_string;
@@ -191,6 +195,8 @@ server {
         fastcgi_read_timeout 3600;
         fastcgi_send_timeout 3600;
         fastcgi_param HTTP_PROXY "";
+        fastcgi_param HTTP_HOST \$fcgi_host;
+        fastcgi_param SERVER_NAME \$fcgi_host;
         fastcgi_param HTTPS \$fcgi_https;
         fastcgi_param HTTP_X_FORWARDED_PROTO \$http_x_forwarded_proto;
     }
