@@ -1,0 +1,12 @@
+{
+  "name": "e-Rapor SMK (Ubuntu 22.04)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "e-Rapor SMK",
+      "onAutoForward": "notify"
+    }
+  },
+  "postStartCommand": "bash -c 'if [ -d /var/www/erapor/public ]; then sudo ./scripts/start-codespace.sh; fi'"
+}
