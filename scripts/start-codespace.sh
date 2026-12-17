@@ -60,6 +60,13 @@ nginx -t
 service php8.2-fpm restart
 service nginx restart
 
+if [ -f /root/.erapor-tunnel-token ] && command -v cloudflared >/dev/null 2>&1; then
+  pkill -f "cloudflared tunnel" 2>/dev/null || true
+  TOKEN="$(tr -d '\r\n' < /root/.erapor-tunnel-token)"
+  nohup cloudflared tunnel --no-autoupdate run --token "$TOKEN" >/var/log/cloudflared-erapor.log 2>&1 &
+  echo "Cloudflare Tunnel dijalankan di background."
+fi
+
 echo "e-Rapor SMK aktif kembali!"
 if [ -n "${CODESPACE_NAME:-}" ]; then
   echo "URL: https://${CODESPACE_NAME}-${web_port}.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}"
